@@ -5,7 +5,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-void displayBoard();
+void printMenu(void);
+void displayBoard(void);
 void loadBoard(FILE *file);
 
 #endif
