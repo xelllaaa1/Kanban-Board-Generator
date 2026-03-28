@@ -3,59 +3,145 @@
 #include <string.h>
 #include "functions.h"
 
-void printMenu(void)
+void printMenu(List **board)
 {
-	int choice; //user choice
+	int choice = 0; //user choice
 
 	//menu
-	printf("1.Display board\n"
-		"2.Load board from a file\n"
-		"3.Edit list\n"
-		"4.Edit Board\n"
-		"5.Save baord to a file\n"
-		"6.Quit\n"
-		"Enter your choice(1-6): ");
-	fflush(stdout);
-
-	//receive choice
-	do
+	while (choice != 6)
 	{
+		printf("1. Display board\n"
+			"2.Load board from a file\n"
+			"3.Edit list\n"
+			"4.Edit board\n"
+			"5.Save board to a file\n"
+			"6.Quit program\n"
+			"Enter your choice(1-6): ");
+
 		scanf("%d", &choice);
 
-		if(choice < 1 || choice > 6) {
+		if(choice < 1 || choice > 6) 
+		{
 			puts("Please enter a number from 1 to 6.\n");
-			fflush(stdout);
+			continue;
 		}
 
-	} while(choice < 1 || choice > 6);
+		//follow user command
+		switch (choice) {
+			case 1:
+				//display the board
+				displayBoard(board);
+				break;
+			case 2:
+				//load board from a file
+				break;
+			case 3:
+				//edit list
+				break;
+			case 4:
+				//edit board
+				break;
+			case 5:
+				//save board to a file
+				break;
+			case 6:
+				//quit
+				break;
+			default:
+				//invalid command
+				puts("Invalid command.\n");
+				break;
+		}
 
-	//run function based on choice
-	switch (choice) {
-		case 1:
-			display_board();
-			break;
-		case 2:
-			break;
-		case 3:
-			break;
-		case 4:
-			break;
-		case 5:
-			break;
-		case 6:
-			break;
-		default:
-			//quit
-			break;
+		printf("\n");
+	}
+}
+
+void displayBoard(List **board)
+{
+	if (*board == NULL) {
+		puts("Board is empty.");
+		return;
 	}
 
+	List *currentList = *board;
+
+	puts("");
+	while (currentList != NULL) 
+	{
+		printf("%s\n", currentList->name);
+
+		Item *currentItem = currentList->items;
+
+		if (currentItem == NULL) {
+			printf("No items.\n");
+		}
+
+		while (currentItem != NULL) 
+		{
+			printf(" %s\n", currentItem->name);
+			currentItem = currentItem->nextItem;
+		}
+
+		currentList = currentList->nextNode;
+	}
 }
 
-void displayBoard()
+void initSample(List **board)
 {
+	//Abey
+	List* object1 = malloc(sizeof(List));
+	strcpy(object1->name, "Abey");
+	object1->nextNode = NULL;
+	
+	Item *item1_1 = malloc(sizeof(Item));
+	strcpy(item1_1->name, "Oculus Pro");
+	Item* item1_2 = malloc(sizeof(Item));
+	strcpy(item1_2->name, "Oculus Quest 1");
+	
+	object1->items = item1_1;
+	item1_1->nextItem = item1_2;
+	item1_2->nextItem = NULL;
+	
+	// Dante
+	List* object2 = malloc(sizeof(List));
+	strcpy(object2->name, "Dante");
+	object2->nextNode = NULL;
+	
+	Item *item2_1 = malloc(sizeof(Item));
+	strcpy(item2_1->name, "Oculus Quest 1");
+	Item *item2_2 = malloc(sizeof(Item));
+	strcpy(item2_2->name, "3070 RTX");
+	
+	object2->items = item2_1;
+	item2_1->nextItem = item2_2;
+	item2_2->nextItem = NULL;
+	
+	// Tim
+	List *object3 = malloc(sizeof(List));
+	strcpy(object3->name, "Tim");
+	object3->nextNode = NULL;
+	
+	Item *item3_1 = malloc(sizeof(Item));
+	strcpy(item3_1->name, "Oculus Quest 2");
 
-}
-void loadBoard(FILE *file)
-{
+	object3->items = item3_1;
+	item3_1->nextItem = NULL;
+	
+	// Nick
+	List *object4 = malloc(sizeof(List));
+	strcpy(object4->name, "Nick");
+	object4->nextNode = NULL;
+	
+	Item *item4_1 = malloc(sizeof(Item));
+	strcpy(item4_1->name, "3070 RTX");
+	
+	object4->items = item4_1;
+	item4_1->nextItem = NULL;
+	
+	object1->nextNode = object2;
+	object2->nextNode = object3;
+	object3->nextNode = object4;
 
+	*board = object1;
 }
