@@ -179,7 +179,10 @@ void addItems(List *board)
 	printf("Enter new item's name: ");
 	char *newItemName;
 	fscanf(stdin, "%15s", newItemName);
-
+	
+	Item *newItem = malloc(sizeof(Item));
+	strcpy(newItem->name, newItemName);
+	newItem->nextItem = NULL;
 	
 	Item *currentItem = currentNode->items;
 	while(currentItem->nextItem != NULL)
@@ -187,9 +190,6 @@ void addItems(List *board)
 		currentItem = currentItem->nextItem;
 	}
 
-	Item *newItem = malloc(sizeof(Item));
-	strcpy(newItem->name, newItemName);
-	newItem->nextItem = NULL;
 
 	// 3. change that nextItem to point to the new item,
 	currentItem->nextItem = newItem;
