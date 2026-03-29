@@ -6,14 +6,20 @@
 #include <string.h>
 #include "types.h"
 
-void clearBuffer(void);
-
-void printMenu(List **board);
-void displayBoard(List **board);
-
+// Useful helpers
 void initSample(List **board);
+void clearBuffer(void);
+List *findNode(List *board, char *targetNode);
+Item *findItem(List *node, char *targetItem);
 
+// Menus
+void printMenu(List *board);
 void editListMenu(List *board);
-void addItem(List *board);
+void displayBoard(List *board);
+
+// Edit list functions
+void addItem(List *node);
+void deleteItem(List *node);
+void editItem(List *node);
 
 #endif

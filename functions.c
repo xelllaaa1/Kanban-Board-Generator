@@ -9,7 +9,7 @@ void clearBuffer(void)
     while((c = getchar()) != '\n' && c != EOF);
 }
 
-void printMenu(List **board)
+void printMenu(List *board)
 {
 	int choice = 0; //user choice
 
@@ -36,13 +36,25 @@ void printMenu(List **board)
 		switch (choice) {
 			case 1:
 			//display the board
-			displayBoard(board);
-			break;
+				displayBoard(board);
+				break;
 
 			case 2:
-			editListMenu(*board);
-			//edit list
-			break;
+				// Make user enter the node's name
+				printf("\nEnter desired node's name: ");
+				char nodeName[16];
+				clearBuffer();
+				fgets(nodeName, sizeof(nodeName), stdin);
+				nodeName[strcspn(nodeName, "\n")] = '\0';
+
+				// Find it in the linked list using findNode function.
+				List *desiredNode = findNode(board, nodeName);
+				
+				// If failed to find, run this menu again.
+				if(desiredNode != NULL) editListMenu(desiredNode);
+				else printf("Couldn't find node %s\n", nodeName);
+				//edit list
+				break;
 
 			case 3:
 			//edit board
@@ -66,15 +78,15 @@ void printMenu(List **board)
 	}
 }
 
-void displayBoard(List **board)
+void displayBoard(List *board)
 {
-	if (*board == NULL) {
+	if (board == NULL) {
 		puts("Board is empty.");
 		return;
 	}
 
-	List *currentList = *board;
-
+	List *currentList = board;
+	
 	puts("");
 	while (currentList != NULL) 
 	{
@@ -83,16 +95,17 @@ void displayBoard(List **board)
 		Item *currentItem = currentList->items;
 
 		if (currentItem == NULL) {
-			printf("No items.\n");
+			printf("  No items.\n");
 		}
 
 		while (currentItem != NULL) 
 		{
-			printf(" %s\n", currentItem->name);
+			printf("  %s\n", currentItem->name);
 			currentItem = currentItem->nextItem;
 		}
 
 		currentList = currentList->nextNode;
+		puts("");
 	}
 }
 
@@ -155,7 +168,7 @@ void initSample(List **board)
 	*board = object1;
 }
 
-void editListMenu(List *board)
+void editListMenu(List *node)
 {
 	int choice = 0;
 
@@ -176,22 +189,25 @@ void editListMenu(List *board)
 		switch(choice)
 		{
 			case 1:
-			// edit
-			break;
+				// edit
+				editItem(node);
+				break;
 
 			case 2:
-			addItem(board);
-			break;
+				addItem(node);
+				break;
 
 			case 3:
-			// delete
-			break;
+				// delete
+				if (node->items != NULL) deleteItem(node);
+				else printf("Object %s has no items.");
+				break;
 
 			case 4:
-			break;
+				break;
 
 			default:
-			printf("Invalid option: %d", choice);
+				printf("Invalid option: %d", choice);
 		}
 	}
 
@@ -199,33 +215,62 @@ void editListMenu(List *board)
 	return;
 }
 
-void addItem(List *board)
+// Function to find the target node.
+List *findNode(List *board, char *targetNode)
 {
 	List *currentNode = board;
-
-	printf("\nEnter desired node's name: ");
-	char nodeName[16];
-	clearBuffer();
-	fgets(nodeName, sizeof(nodeName), stdin);
-	nodeName[strcspn(nodeName, "\n")] = '\0';
-
-	// 1. Loop through nodes to find needed nodeName
-	// Find the correct node
-	while(strcmp(currentNode->name, nodeName) != 0 && currentNode->nextNode != NULL)
+	while(currentNode != NULL)
 	{
+		if (strcmp(currentNode->name, targetNode) == 0) return currentNode;
 		currentNode = currentNode->nextNode;
 	}
-	
-	// 1b. If correct node wasn't found, return
-	if(strcmp(currentNode->name, nodeName) != 0)
+	return NULL;
+}
+
+// Function to find the target item.
+Item *findItem(List *node, char *targetItem)
+{
+	Item *currentItem = node->items;
+	while(currentItem != NULL)
 	{
-		printf("Couldn't find node %s.", nodeName);
-		return;
+		if(strcmp(currentItem->name, targetItem) == 0) return currentItem;
+		currentItem = currentItem->nextItem;
 	}
+	return NULL;
+}
+
+void editItem(List *node)
+{
+	printf("Enter the item's name you want to edit: ");
+	char targetItemName[16];
+	clearBuffer();
+	fgets(targetItemName, sizeof(targetItemName), stdin);
+	targetItemName[strcspn(targetItemName, "\n")] = '\0';
 	
-	// 2. If the correct node was found, loop through its items until hit last item
+	// 1. Find the target item in node's linked list.
+	Item *targetItem = findItem(node, targetItemName);
+	
+	// 2. Change it's name to new name.
+	if(targetItem != NULL)
+	{
+		printf("Enter the new name for this item: ");
+		char newName[16];
+		fgets(newName, sizeof(newName), stdin);
+		newName[strcspn(newName, "\n")] = '\0';
+
+		strcpy(targetItem->name, newName);
+	}
+
+	else printf("Couldn't find item with name \"%s\" in %s\n", targetItemName, node->name);
+	return;
+}
+
+void addItem(List *node)
+{	
+	// 1. If the correct node was found, loop through its items until hit last item
 	printf("Enter new item's name: ");
 	char newItemName[16];
+	clearBuffer();
 	fgets(newItemName, sizeof(newItemName), stdin);
 	newItemName[strcspn(newItemName, "\n")] = '\0';
 	
@@ -233,7 +278,7 @@ void addItem(List *board)
 	strcpy(newItem->name, newItemName);
 	newItem->nextItem = NULL;
 	
-	Item *currentItem = currentNode->items;
+	Item *currentItem = node->items;
 	while(currentItem->nextItem != NULL)
 	{
 		currentItem = currentItem->nextItem;
@@ -241,5 +286,41 @@ void addItem(List *board)
 
 	// 3. change that nextItem to point to the new item,
 	currentItem->nextItem = newItem;
+	printf("Item \"%s\" added successfully.\n", newItem->name);
+	return;
+}
+
+void deleteItem(List *node)
+{
+	Item *previousItem = NULL;
+	Item *currentItem = node->items;
+	
+	printf("Enter the name of item to be deleted: ");
+	char targetItem[16];
+	clearBuffer();
+	fgets(targetItem, sizeof(targetItem), stdin);
+	targetItem[strcspn(targetItem, "\n")] = '\0';
+	
+	// 1. Loop through it's items to find the correct item, preserving the previous and next item pointers.
+	while(currentItem != NULL && strcmp(currentItem->name, targetItem) != 0)
+	{
+		previousItem = currentItem;
+		currentItem = currentItem->nextItem;
+	}
+	// If the item wasn't found, return with message.
+	if(currentItem == NULL)
+	{
+		printf("Couldn't find item \"%s\" in %s\n", targetItem, node->name);
+		return;
+	}
+	if(previousItem != NULL)
+	{
+		// 2. When found the correct item, make the previous item point to next item.
+		previousItem->nextItem = currentItem->nextItem;
+		// 3. Free memory for current item.
+		free(currentItem);
+	}
+	else node->items = currentItem->nextItem;
+	printf("Item \"%s\" deleted successfully.\n", targetItem);
 	return;
 }

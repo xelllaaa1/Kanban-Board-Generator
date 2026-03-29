@@ -40,3 +40,24 @@ A massive pack of changes.
 
 ### `functions.h`
 1. Added `editListMenu` and `addItem()` function prototypes.
+
+## Version 0.4
+More changes.
+
+### `main.c`
+1. `printMenu(*board)` to `printMenu(board)`.
+
+### `functions.c`
+1. Removed `stdbool.h` header.
+2. Made `editListMenu()` be friends with `printMenu()`.
+3. `printMenu()` and `displayBoard()` functions now don't need pointer to pointer to the start of the board.
+4. Changed the order in which the menu options went in `printMenu()`.
+4. Changed formatting slightly for `printMenu()`.
+5. `editListMenu()` now supports editing/deleting items of a certain linked list object.
+6. Added a new helper function `findNode()`. It takes a pointer to the first element of a linked list and returns a pointer to the target node passed in as an argument.
+7. Added a new helper function `findItem()`. It is identical to `findNode()`, but for item nodes.
+8. Added `editItem()` and `deleteItem()` function implementations. It is pretty self-explanatory what they do.
+
+### `functions.h`
+1. Added function prototypes for `findNote()`, `findItem()`, `editItem()`, `deleteItem()`.
+2. Slightly changed function prototypes for `printMenu()`, `displayBoard()`. They no longer require a pointer to a pointer `board`.
