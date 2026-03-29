@@ -1,8 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <stdbool.h>
 #include "functions.h"
+
+void clearBuffer(void)
+{
+    int c;
+    while((c = getchar()) != '\n' && c != EOF);
+}
 
 void printMenu(List **board)
 {
@@ -12,14 +17,14 @@ void printMenu(List **board)
 	while (choice != 6)
 	{
 		printf("1. Display board\n"
-			"2.Edit list\n" // Edit items of a list object
-			"3.Edit board\n" // Edit objects of a board
-			"4.Save board to a file\n"
-			"5.Load board from a file\n"
-			"6.Quit program\n"
+			"2. Edit list\n" // Edit items of a list object
+			"3. Edit board\n" // Edit objects of a board
+			"4. Save board to a file\n"
+			"5. Load board from a file\n"
+			"6. Quit program\n"
 			"Enter your choice(1-6): ");
 
-		scanf("%d", &choice);
+		fscanf(stdin, "%d", &choice);
 
 		if(choice < 1 || choice > 6) 
 		{
@@ -35,7 +40,7 @@ void printMenu(List **board)
 			break;
 
 			case 2:
-			addItems(*board);
+			editListMenu(*board);
 			//edit list
 			break;
 
@@ -150,15 +155,60 @@ void initSample(List **board)
 	*board = object1;
 }
 
+void editListMenu(List *board)
+{
+	int choice = 0;
+
+	while(choice != 4)
+	{
+		printf("\n1. Edit an item\n"
+			"2. Add a new item\n"
+			"3. Delete an item\n"
+			"4. Return to main menu\n");
+		printf("Enter your option: ");
+	
+		fscanf(stdin, "%d", &choice);
+		if(choice < 1 || choice > 4)
+		{
+			puts("Invalid choice");
+			continue;
+		}
+		switch(choice)
+		{
+			case 1:
+			// edit
+			break;
+
+			case 2:
+			addItems(board);
+			break;
+
+			case 3:
+			// delete
+			break;
+
+			case 4:
+			break;
+
+			default:
+			printf("Invalid option: %d", choice);
+		}
+	}
+
+	puts("");
+	return;
+}
+
 void addItems(List *board)
 {
 	List *currentNode = board;
-	bool foundCorrectNode = false;
 
-	printf("Enter desired node's name: ");
-	char *nodeName;
-	fscanf(stdin, "%15s", nodeName);
-	
+	printf("\nEnter desired node's name: ");
+	char nodeName[16];
+	clearBuffer();
+	fgets(nodeName, sizeof(nodeName), stdin);
+	nodeName[strcspn(nodeName, "\n")] = '\0';
+
 	// 1. Loop through nodes to find needed nodeName
 	// Find the correct node
 	while(strcmp(currentNode->name, nodeName) != 0 && currentNode->nextNode != NULL)
@@ -166,10 +216,8 @@ void addItems(List *board)
 		currentNode = currentNode->nextNode;
 	}
 	
-	// If found right node, set flag to true for future use.
-	if(strcmp(currentNode->name, nodeName) == 0) foundCorrectNode = true;
-	// Otherwise quit.
-	else
+	// 1b. If correct node wasn't found, return
+	if(strcmp(currentNode->name, nodeName) != 0)
 	{
 		printf("Couldn't find node %s.", nodeName);
 		return;
@@ -177,8 +225,9 @@ void addItems(List *board)
 	
 	// 2. If the correct node was found, loop through its items until hit last item
 	printf("Enter new item's name: ");
-	char *newItemName;
-	fscanf(stdin, "%15s", newItemName);
+	char newItemName[16];
+	fgets(newItemName, sizeof(newItemName), stdin);
+	newItemName[strcspn(newItemName, "\n")] = '\0';
 	
 	Item *newItem = malloc(sizeof(Item));
 	strcpy(newItem->name, newItemName);
@@ -189,7 +238,6 @@ void addItems(List *board)
 	{
 		currentItem = currentItem->nextItem;
 	}
-
 
 	// 3. change that nextItem to point to the new item,
 	currentItem->nextItem = newItem;
