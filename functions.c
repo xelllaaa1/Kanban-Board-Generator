@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdbool.h>
 #include "functions.h"
 
 void printMenu(List **board)
@@ -11,10 +12,10 @@ void printMenu(List **board)
 	while (choice != 6)
 	{
 		printf("1. Display board\n"
-			"2.Load board from a file\n"
-			"3.Edit list\n"
-			"4.Edit board\n"
-			"5.Save board to a file\n"
+			"2.Edit list\n" // Edit items of a list object
+			"3.Edit board\n" // Edit objects of a board
+			"4.Save board to a file\n"
+			"5.Load board from a file\n"
 			"6.Quit program\n"
 			"Enter your choice(1-6): ");
 
@@ -29,20 +30,23 @@ void printMenu(List **board)
 		//follow user command
 		switch (choice) {
 			case 1:
-				//display the board
-				displayBoard(board);
-				break;
+			//display the board
+			displayBoard(board);
+			break;
+
 			case 2:
-				//load board from a file
-				break;
+			addItems(*board);
+			//edit list
+			break;
+
 			case 3:
-				//edit list
-				break;
+			//edit board
+			break;
 			case 4:
-				//edit board
-				break;
+			//save board to a file
+			break;
 			case 5:
-				//save board to a file
+			//load board from a file
 				break;
 			case 6:
 				//quit
@@ -144,4 +148,50 @@ void initSample(List **board)
 	object3->nextNode = object4;
 
 	*board = object1;
+}
+
+void addItems(List *board)
+{
+	List *currentNode = board;
+	bool foundCorrectNode = false;
+
+	printf("Enter desired node's name: ");
+	char *nodeName;
+	fscanf(stdin, "%15s", nodeName);
+	
+	// 1. Loop through nodes to find needed nodeName
+	// Find the correct node
+	while(strcmp(currentNode->name, nodeName) != 0 && currentNode->nextNode != NULL)
+	{
+		currentNode = currentNode->nextNode;
+	}
+	
+	// If found right node, set flag to true for future use.
+	if(strcmp(currentNode->name, nodeName) == 0) foundCorrectNode = true;
+	// Otherwise quit.
+	else
+	{
+		printf("Couldn't find node %s.", nodeName);
+		return;
+	}
+	
+	// 2. If the correct node was found, loop through its items until hit last item
+	printf("Enter new item's name: ");
+	char *newItemName;
+	fscanf(stdin, "%15s", newItemName);
+
+	
+	Item *currentItem = currentNode->items;
+	while(currentItem->nextItem != NULL)
+	{
+		currentItem = currentItem->nextItem;
+	}
+
+	Item *newItem = malloc(sizeof(Item));
+	strcpy(newItem->name, newItemName);
+	newItem->nextItem = NULL;
+
+	// 3. change that nextItem to point to the new item,
+	currentItem->nextItem = newItem;
+	return;
 }
