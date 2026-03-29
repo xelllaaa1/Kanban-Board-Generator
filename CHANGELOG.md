@@ -61,3 +61,9 @@ More changes.
 ### `functions.h`
 1. Added function prototypes for `findNote()`, `findItem()`, `editItem()`, `deleteItem()`.
 2. Slightly changed function prototypes for `printMenu()`, `displayBoard()`. They no longer require a pointer to a pointer `board`.
+
+## Version 0.4b
+Fix.
+
+### `functions.c`
+1. Fixed a bug, where program would cause undefined behaviour when trying to add items to nodes with no items because of NULL pointer dereferencing.

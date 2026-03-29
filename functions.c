@@ -278,14 +278,19 @@ void addItem(List *node)
 	strcpy(newItem->name, newItemName);
 	newItem->nextItem = NULL;
 	
-	Item *currentItem = node->items;
-	while(currentItem->nextItem != NULL)
-	{
-		currentItem = currentItem->nextItem;
-	}
+	if(node->items == NULL) node->items = newItem;
 
-	// 3. change that nextItem to point to the new item,
-	currentItem->nextItem = newItem;
+	else
+	{
+		Item *currentItem = node->items;
+		while(currentItem->nextItem != NULL)
+		{
+			currentItem = currentItem->nextItem;
+		}
+
+		// 3. change that nextItem to point to the new item,
+		currentItem->nextItem = newItem;
+	}
 	printf("Item \"%s\" added successfully.\n", newItem->name);
 	return;
 }
