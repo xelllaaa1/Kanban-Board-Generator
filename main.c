@@ -9,7 +9,7 @@ int main(void)
     List *board = NULL;
 
     initSample(&board);
-    printMenu(board);
+    printMenu(&board);
 
     return 0;
 }

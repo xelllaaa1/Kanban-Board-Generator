@@ -61,3 +61,22 @@ More changes.
 ### `functions.h`
 1. Added function prototypes for `findNote()`, `findItem()`, `editItem()`, `deleteItem()`.
 2. Slightly changed function prototypes for `printMenu()`, `displayBoard()`. They no longer require a pointer to a pointer `board`.
+
+## Version 0.5
+
+Board editing functionality added.
+
+### `main.c`
+1. Changed `printMenu(board)` to `printMenu(&board)`, so that the board editing function can modify the head of the linked list.
+
+### `functions.c`
+1. Changed `printMenu()` to take a pointer to a pointer to `board`. 
+2. Case 3 in `printMenu` now takes `editBoardMenu` ; functionality added.
+3. Added `editBoardMenu()` function to allowing deletion, edits, and addition of lists into/on the board.
+4. Added `editNode()` function to rename an existing list on the board.
+5. Added `addNode()` function to create and insert a new list into the board.
+6. Added `deleteNode()` function to remove a list from the board and free its memory.
+
+### `functions.h`
+1. Changed `printMenu()` function prototype to take a pointer to a pointer to board.
+2. Added function prototypes for `editBoardMenu()`, `editNode()`, `addNode()` and `deleteNode()`.

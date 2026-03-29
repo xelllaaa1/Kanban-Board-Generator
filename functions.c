@@ -9,7 +9,7 @@ void clearBuffer(void)
     while((c = getchar()) != '\n' && c != EOF);
 }
 
-void printMenu(List *board)
+void printMenu(List **board)
 {
 	int choice = 0; //user choice
 
@@ -35,8 +35,8 @@ void printMenu(List *board)
 		//follow user command
 		switch (choice) {
 			case 1:
-			//display the board
-				displayBoard(board);
+				//display the board
+				displayBoard(*board);
 				break;
 
 			case 2:
@@ -48,7 +48,7 @@ void printMenu(List *board)
 				nodeName[strcspn(nodeName, "\n")] = '\0';
 
 				// Find it in the linked list using findNode function.
-				List *desiredNode = findNode(board, nodeName);
+				List *desiredNode = findNode(*board, nodeName);
 				
 				// If failed to find, run this menu again.
 				if(desiredNode != NULL) editListMenu(desiredNode);
@@ -57,18 +57,22 @@ void printMenu(List *board)
 				break;
 
 			case 3:
-			//edit board
-			break;
+				//edit board
+				editBoardMenu(board);
+				break;
+
 			case 4:
-			//save board to a file
-			break;
-			case 5:
-			//load board from a file
+				//save board to a file
+				break;
+			
+				case 5:
+				//load board from a file
 				break;
 			case 6:
 				//quit
 				break;
-			default:
+			
+				default:
 				//invalid command
 				puts("Invalid command.\n");
 				break;
@@ -323,4 +327,145 @@ void deleteItem(List *node)
 	else node->items = currentItem->nextItem;
 	printf("Item \"%s\" deleted successfully.\n", targetItem);
 	return;
+}
+
+void editBoardMenu(List **board)
+{
+	int choice = 0;
+
+	while (choice != 4)
+	{
+		printf("\n1. Edit the name of a list\n"
+			"2. Add a new list\n"
+			"3. Delete a list\n" 
+			"4. Return to the main menu\n"
+			"Enter your choice(1-4): ");
+
+		fscanf(stdin, "%d", &choice);
+
+		if (choice < 1 || choice > 4)
+		{
+			puts("Please enter a number from 1 to 4.");
+			continue;
+		}
+
+		switch (choice)
+		{
+			
+			case 1:
+				// Rename existing list on the board
+				editNode(*board);
+				break;
+			
+			case 2:
+				// Add a new list into the board
+				addNode(board);
+				break;
+			
+			case 3:
+				// Delete a list from the board and free its memory
+				deleteNode(board);
+				break;
+			
+			case 4:
+				break;
+			
+			default:
+				puts("Invalid command\n");
+				break;
+		}
+	}
+}
+
+void editNode(List *board)
+{
+	printf("Enter the name of the list to edit: ");
+	char targetNodeName[100];
+	clearBuffer();
+	fgets(targetNodeName, sizeof(targetNodeName), stdin);
+	targetNodeName[strcspn(targetNodeName, "\n")] = '\0';
+
+	List *targetNode = findNode(board, targetNodeName);
+
+	if (targetNode == NULL)
+	{
+		printf("Couldn't find the list \"%s\"\n", targetNodeName);
+		return;
+	}
+
+	printf("Enter new name for list '%s': ", targetNode->name);
+	char newName[100];
+	fgets(newName, sizeof(newName), stdin);
+	newName[strcspn(newName, "\n")] = '\0';
+
+	strcpy(targetNode->name, newName);
+
+	printf("List \"%s\" edited successfully.\n", targetNode->name);
+}
+
+void addNode(List **board)
+{
+	printf("Enter the name of the new list: ");
+	char newNodeName[100];
+	clearBuffer();
+	fgets(newNodeName, sizeof(newNodeName), stdin);
+	newNodeName[strcspn(newNodeName, "\n")] = '\0';
+
+	List *newNode = malloc(sizeof(List));
+
+	if(newNode == NULL)
+	{
+    	puts("Memory allocation failed.");
+    	return;
+	}
+
+	strcpy(newNode->name, newNodeName);
+	newNode->items = NULL;
+	newNode->nextNode = *board;
+	*board = newNode;
+
+	printf("List \"%s\" added successfully.\n", newNode->name);
+}
+
+void deleteNode(List **board)
+{
+	printf("Enter the name of the list to delete: ");
+	char targetNodeName[100];
+	clearBuffer();
+	fgets(targetNodeName, sizeof(targetNodeName), stdin);
+	targetNodeName[strcspn(targetNodeName, "\n")] = '\0';
+
+	List *currNode = *board;
+	List *prevNode = NULL;
+
+	// Search for target list while still tracking the previous node too
+	while (currNode != NULL && strcmp(currNode->name, targetNodeName) != 0)
+	{
+		prevNode = currNode;
+		currNode = currNode->nextNode;
+	}
+
+	// List not found
+	if (currNode == NULL)
+	{
+		printf("Couldn't find list \"%s\"\n", targetNodeName);
+		return;
+	}
+
+	// If deleting first node, move the board head forward
+	if (prevNode == NULL) *board = currNode->nextNode;
+	else prevNode->nextNode = currNode->nextNode;
+
+	// Freeing items before freeing list node
+	Item *currItem = currNode->items; 
+
+	while (currItem != NULL)
+	{
+		Item *temp = currItem;
+		currItem = currItem->nextItem;
+		free(temp);
+	}
+
+	free(currNode);
+	printf("List \"%s\" deleted successfully.\n", targetNodeName);
 }
