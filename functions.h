@@ -13,7 +13,7 @@ List *findNode(List *board, char *targetNode);
 Item *findItem(List *node, char *targetItem);
 
 // Menus
-void printMenu(List *board);
+void printMenu(List **board);
 void editListMenu(List *board);
 void displayBoard(List *board);
 
@@ -21,5 +21,11 @@ void displayBoard(List *board);
 void addItem(List *node);
 void deleteItem(List *node);
 void editItem(List *node);
+
+// Edit board functions
+void editBoardMenu(List **board);
+void editNode(List *board);
+void addNode(List **board);
+void deleteNode(List **board);
 
 #endif
