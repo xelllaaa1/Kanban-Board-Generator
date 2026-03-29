@@ -180,7 +180,7 @@ void editListMenu(List *board)
 			break;
 
 			case 2:
-			addItems(board);
+			addItem(board);
 			break;
 
 			case 3:
@@ -199,7 +199,7 @@ void editListMenu(List *board)
 	return;
 }
 
-void addItems(List *board)
+void addItem(List *board)
 {
 	List *currentNode = board;
 

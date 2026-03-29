@@ -14,6 +14,6 @@ void displayBoard(List **board);
 void initSample(List **board);
 
 void editListMenu(List *board);
-void addItems(List *board);
+void addItem(List *board);
 
 #endif

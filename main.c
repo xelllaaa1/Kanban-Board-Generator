@@ -12,5 +12,4 @@ int main(void)
     printMenu(&board);
 
     return 0;
-
 }
