@@ -30,5 +30,9 @@ void deleteNode(List **board);
 
 // File management
 void saveToFile(List *board);
+void loadToFile(List **board);
+
+// Ascii art printing
+void printAscii(void);
 
 #endif

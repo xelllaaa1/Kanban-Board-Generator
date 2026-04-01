@@ -3,12 +3,12 @@
 #define MAX 30
 
 typedef struct item {
-    char name[100];
+    char name[MAX];
     struct item *nextItem;
 } Item;
 
 typedef struct list {
-    char name[100];
+    char name[MAX];
     Item *items;
     struct list *nextNode;
 } List;

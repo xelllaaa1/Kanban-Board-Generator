@@ -1,7 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdbool.h>
 #include "functions.h"
+#include "types.h"
 
 void clearBuffer(void)
 {
@@ -17,8 +19,8 @@ void printMenu(List **board)
 	while (choice != 6)
 	{
 		printf("1. Display board\n"
-			"2. Edit list\n" // Edit items of a list object
-			"3. Edit board\n" // Edit objects of a board
+			"2. Edit list\n"
+			"3. Edit board\n"
 			"4. Save board to a file\n"
 			"5. Load board from a file\n"
 			"6. Quit program\n"
@@ -52,7 +54,7 @@ void printMenu(List **board)
 				
 				// If failed to find, run this menu again.
 				if(desiredNode != NULL) editListMenu(desiredNode);
-				else printf("Couldn't find node %s\n", nodeName);
+				else printf("Couldn't find node \"%s\"\n.", nodeName);
 				//edit list
 				break;
 
@@ -68,17 +70,18 @@ void printMenu(List **board)
 			
 				case 5:
 				//load board from a file
+				loadToFile(board);
 				break;
+				
 			case 6:
 				//quit
 				break;
 			
-				default:
+			default:
 				//invalid command
 				puts("Invalid command.\n");
 				break;
 		}
-
 		printf("\n");
 	}
 }
@@ -86,7 +89,7 @@ void printMenu(List **board)
 void displayBoard(List *board)
 {
 	if (board == NULL) {
-		puts("Board is empty.");
+		puts("\nBoard is empty.");
 		return;
 	}
 
@@ -170,6 +173,7 @@ void initSample(List **board)
 	object2->nextNode = object3;
 	object3->nextNode = object4;
 
+	// Make the initial board pointer the first object.
 	*board = object1;
 }
 
@@ -194,16 +198,15 @@ void editListMenu(List *node)
 		switch(choice)
 		{
 			case 1:
-				// edit
-				editItem(node);
+				editItem(node); // edit an item
 				break;
 
 			case 2:
-				addItem(node);
+				addItem(node); // add an item
 				break;
 
 			case 3:
-				// delete
+				// delete an item
 				if (node->items != NULL) deleteItem(node);
 				else printf("Object %s has no items.");
 				break;
@@ -478,8 +481,8 @@ void deleteNode(List **board)
 
 void saveToFile(List *board)
 {
-	char fileName[30];
-	printf("Enter filename (example.txt): ");
+	char fileName[MAX];
+	printf("Enter filename (a .txt file): ");
 	clearBuffer();
 	fgets(fileName, sizeof(fileName), stdin);
 	fileName[strcspn(fileName, "\n")] = '\0';
@@ -487,43 +490,153 @@ void saveToFile(List *board)
 	FILE *file = fopen(fileName, "w");
 	if(file == NULL)
 	{
-		puts("Error opening file for writing.");
+		printf("Error opening file %s for writing.", fileName);
 		return;
 	}
 
-	// 1. Iterate over list objects of a linked list board.
-	// 2. Print the name of the list object: "Object: %s"
-	// 3. Check if that object's items are empty.
-	// - If there are no items, move to next node of List linked list.
-	// 	 Go to step 1.
-	// - If there are items, go to step 4.
-	// 4. Iterate over items of a node.
-	// 5. Print the name of the item: "Item: %s"
-	// 6. Move to next node.
-	
 	List *currentNode = board;
 	Item *currentItem = NULL;
-
+	
+	// 1. Iterate over list objects of a linked list board.
 	while(currentNode != NULL)
 	{
+		// 2. Print the name of the list object: "Object: %s"
 		fprintf(file, "Object: %s\n", currentNode->name);
+		
+		// 3. Check if that object's items are empty.
+		// - If there are no items, move to next node of List linked list.
 		if(currentNode->items == NULL)
 		{
 			fprintf(file, "No items.\n");
 			currentNode = currentNode->nextNode;
 		}
+		
 		else
 		{
+			// 4. Iterate over items of a node.
 			currentItem = currentNode->items;
 			while(currentItem != NULL)
 			{
+				// 5. Print the name of the item: "Item: %s"
 				fprintf(file, "Item: %s\n", currentItem->name);
 				currentItem = currentItem->nextItem;
 			}
+			// 6. Move to next node.
 			currentNode = currentNode->nextNode;
 		}
 	}
-
+	
 	fclose(file);
 	return;
+}
+
+void loadToFile(List **board)
+{
+	char fileName[MAX];
+	printf("Enter filename (a .txt file): ");
+	clearBuffer();
+	fgets(fileName, sizeof(fileName), stdin);
+	fileName[strcspn(fileName, "\n")] = '\0';
+	
+	FILE *file = fopen(fileName, "r");
+	if(file == NULL)
+	{
+		printf("Error opening file %s for reading.", fileName);
+		return;
+	}
+	
+	// Bool flags to determine where a list/item should go.
+	bool isFirstNode = true;
+	bool isFirstItem = true;
+	char line[MAX];
+	
+	List *currentNode = NULL;
+	List *lastNode = NULL;
+	
+	Item *currentItem = NULL;
+	Item *lastItem = NULL;
+	
+	// 1. Read file line by line.
+	// 2. Read the line into a buffer.
+	while(fgets(line, sizeof(line), file) != NULL)
+	{
+		line[strcspn(line, "\n")] = '\0';
+		
+		// 3. Depending on what the prefix is, execute a different if statement code.
+		// Prefix = "Object: ":
+		if(line[0] == 'O')
+		{
+			isFirstItem = true;
+			
+			// - Allocate space for this list object.
+			currentNode = malloc(sizeof(List));
+			
+			// 4. Process this line by removing the prefix "Object" or "Item"
+			char *nodeName = line + 8;
+
+			// - Initialise it with object name, items pointer null, next node null
+			strcpy(currentNode->name, nodeName);
+			currentNode->items = NULL;
+			currentNode->nextNode = NULL;
+			
+			// If it's the first list on the board, *board now points to it
+			if(isFirstNode)
+			{
+				*board = currentNode;
+				isFirstNode = false;
+			}
+			// Otherwise, make the previous node's pointer to next node point to
+			// the current node.
+			else
+			{
+				lastNode->nextNode = currentNode;
+			}
+			// Update lastNode to link the next node to it.
+			lastNode = currentNode;
+		}
+		
+		// Prefix = "Item: "
+		// Follow's the same structure.
+		else if(line[0] == 'I')
+		{
+			currentItem = malloc(sizeof(Item));
+			
+			char *itemName = line + 6;
+			strcpy(currentItem->name, itemName);
+			currentItem->nextItem = NULL;
+			
+			if(isFirstItem)
+			{
+				currentNode->items = currentItem;
+				isFirstItem = false;
+			}
+			else
+			{
+				lastItem->nextItem = currentItem;
+			}
+			lastItem = currentItem;	
+		}
+	}
+	
+	fclose(file);
+	return;
+}
+
+void printAscii(void)
+{
+    FILE *file;
+    file = fopen("ascii.txt", "r");
+    if(file == NULL)
+    {
+        puts("Error opening file.");
+        return;
+    
+    }
+    puts("");
+    char line[200];
+    while(fgets(line, 199, file))
+    {
+        printf("%s", line);
+    }
+    fclose(file);
 }
