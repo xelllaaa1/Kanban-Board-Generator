@@ -1,5 +1,6 @@
 #ifndef TYPES_H
 #define TYPES_H
+#define MAX 30
 
 typedef struct item {
     char name[100];

@@ -42,7 +42,7 @@ void printMenu(List **board)
 			case 2:
 				// Make user enter the node's name
 				printf("\nEnter desired node's name: ");
-				char nodeName[16];
+				char nodeName[MAX];
 				clearBuffer();
 				fgets(nodeName, sizeof(nodeName), stdin);
 				nodeName[strcspn(nodeName, "\n")] = '\0';
@@ -247,7 +247,7 @@ Item *findItem(List *node, char *targetItem)
 void editItem(List *node)
 {
 	printf("Enter the item's name you want to edit: ");
-	char targetItemName[16];
+	char targetItemName[MAX];
 	clearBuffer();
 	fgets(targetItemName, sizeof(targetItemName), stdin);
 	targetItemName[strcspn(targetItemName, "\n")] = '\0';
@@ -259,7 +259,7 @@ void editItem(List *node)
 	if(targetItem != NULL)
 	{
 		printf("Enter the new name for this item: ");
-		char newName[16];
+		char newName[MAX];
 		fgets(newName, sizeof(newName), stdin);
 		newName[strcspn(newName, "\n")] = '\0';
 
@@ -274,7 +274,7 @@ void addItem(List *node)
 {	
 	// 1. If the correct node was found, loop through its items until hit last item
 	printf("Enter new item's name: ");
-	char newItemName[16];
+	char newItemName[MAX];
 	clearBuffer();
 	fgets(newItemName, sizeof(newItemName), stdin);
 	newItemName[strcspn(newItemName, "\n")] = '\0';
@@ -306,7 +306,7 @@ void deleteItem(List *node)
 	Item *currentItem = node->items;
 	
 	printf("Enter the name of item to be deleted: ");
-	char targetItem[16];
+	char targetItem[MAX];
 	clearBuffer();
 	fgets(targetItem, sizeof(targetItem), stdin);
 	targetItem[strcspn(targetItem, "\n")] = '\0';
@@ -386,7 +386,7 @@ void editBoardMenu(List **board)
 void editNode(List *board)
 {
 	printf("Enter the name of the list to edit: ");
-	char targetNodeName[100];
+	char targetNodeName[MAX];
 	clearBuffer();
 	fgets(targetNodeName, sizeof(targetNodeName), stdin);
 	targetNodeName[strcspn(targetNodeName, "\n")] = '\0';
@@ -400,7 +400,7 @@ void editNode(List *board)
 	}
 
 	printf("Enter new name for list '%s': ", targetNode->name);
-	char newName[100];
+	char newName[MAX];
 	fgets(newName, sizeof(newName), stdin);
 	newName[strcspn(newName, "\n")] = '\0';
 
@@ -436,7 +436,7 @@ void addNode(List **board)
 void deleteNode(List **board)
 {
 	printf("Enter the name of the list to delete: ");
-	char targetNodeName[100];
+	char targetNodeName[MAX];
 	clearBuffer();
 	fgets(targetNodeName, sizeof(targetNodeName), stdin);
 	targetNodeName[strcspn(targetNodeName, "\n")] = '\0';

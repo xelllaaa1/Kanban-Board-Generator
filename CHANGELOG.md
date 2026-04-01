@@ -86,3 +86,17 @@ Board editing functionality added.
 ### `functions.h`
 1. Changed `printMenu()` function prototype to take a pointer to a pointer to board.
 2. Added function prototypes for `editBoardMenu()`, `editNode()`, `addNode()` and `deleteNode()`.
+
+## Version 0.6
+
+### `functions.h`
+1. Added `saveToFile()` function prototype.
+2. Introduced a macro called `MAX`.
+
+### `functions.c`
+1. Added `saveToFile()` function implementation.
+It prompts the user to enter the file name they wish to save their board to and save the current board contents in the following format:
+Object: Object name
+Item: Object item 1
+Item: Object item n...
+2. Changed all hard-coded char array lengths to macro  `MAX`.
