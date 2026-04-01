@@ -28,4 +28,7 @@ void editNode(List *board);
 void addNode(List **board);
 void deleteNode(List **board);
 
+// File management
+void saveToFile(List *board);
+
 #endif
