@@ -6,10 +6,13 @@
 
 int main(void)
 {
+    // Board's initial address.
     List *board = NULL;
 
+    // Initialise default board and print it.
     initSample(&board);
     printMenu(&board);
+    printAscii();
 
     return 0;
 }
