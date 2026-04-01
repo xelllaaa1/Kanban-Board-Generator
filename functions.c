@@ -63,6 +63,7 @@ void printMenu(List **board)
 
 			case 4:
 				//save board to a file
+				saveToFile(*board);
 				break;
 			
 				case 5:
@@ -473,4 +474,56 @@ void deleteNode(List **board)
 
 	free(currNode);
 	printf("List \"%s\" deleted successfully.\n", targetNodeName);
+}
+
+void saveToFile(List *board)
+{
+	char fileName[30];
+	printf("Enter filename (example.txt): ");
+	clearBuffer();
+	fgets(fileName, sizeof(fileName), stdin);
+	fileName[strcspn(fileName, "\n")] = '\0';
+	
+	FILE *file = fopen(fileName, "w");
+	if(file == NULL)
+	{
+		puts("Error opening file for writing.");
+		return;
+	}
+
+	// 1. Iterate over list objects of a linked list board.
+	// 2. Print the name of the list object: "Object: %s"
+	// 3. Check if that object's items are empty.
+	// - If there are no items, move to next node of List linked list.
+	// 	 Go to step 1.
+	// - If there are items, go to step 4.
+	// 4. Iterate over items of a node.
+	// 5. Print the name of the item: "Item: %s"
+	// 6. Move to next node.
+	
+	List *currentNode = board;
+	Item *currentItem = NULL;
+
+	while(currentNode != NULL)
+	{
+		fprintf(file, "Object: %s\n", currentNode->name);
+		if(currentNode->items == NULL)
+		{
+			fprintf(file, "No items.\n");
+			currentNode = currentNode->nextNode;
+		}
+		else
+		{
+			currentItem = currentNode->items;
+			while(currentItem != NULL)
+			{
+				fprintf(file, "Item: %s\n", currentItem->name);
+				currentItem = currentItem->nextItem;
+			}
+			currentNode = currentNode->nextNode;
+		}
+	}
+
+	fclose(file);
+	return;
 }
