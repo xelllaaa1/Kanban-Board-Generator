@@ -70,7 +70,7 @@ void printMenu(List **board)
 			
 				case 5:
 				//load board from a file
-				loadToFile(board);
+				loadFromFile(board);
 				break;
 				
 			case 6:
@@ -530,7 +530,7 @@ void saveToFile(List *board)
 	return;
 }
 
-void loadToFile(List **board)
+void loadFromFile(List **board)
 {
 	char fileName[MAX];
 	printf("Enter filename (a .txt file): ");

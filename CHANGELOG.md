@@ -99,4 +99,19 @@ It prompts the user to enter the file name they wish to save their board to and 
 Object: Object name
 Item: Object item 1
 Item: Object item n...
-2. Changed all hard-coded char array lengths to macro  `MAX`.
+2. Changed all hard-coded char array lengths to macro `MAX`.
+
+## Version 0.7
+
+### `main.c`
+1. Added some comments.
+2. Added call to `printAscii()` function.
+
+### `functions.h`
+1. Added `saveToFile()` and `loadFromFile()` function prototypes.
+
+### `functions.c`
+1. Added `saveToFile()` and `loadFromFile()` function implementations. They do exactly what's in their names. See comments for these functions in the source file for details.
+
+## Version 0.7b
+Some minor changes to CHANGELOG.md

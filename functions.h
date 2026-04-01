@@ -14,8 +14,9 @@ Item *findItem(List *node, char *targetItem);
 
 // Menus
 void printMenu(List **board);
-void editListMenu(List *board);
 void displayBoard(List *board);
+void editListMenu(List *board);
+void editBoardMenu(List **board);
 
 // Edit list functions
 void addItem(List *node);
@@ -23,14 +24,13 @@ void deleteItem(List *node);
 void editItem(List *node);
 
 // Edit board functions
-void editBoardMenu(List **board);
 void editNode(List *board);
 void addNode(List **board);
 void deleteNode(List **board);
 
 // File management
 void saveToFile(List *board);
-void loadToFile(List **board);
+void loadFromFile(List **board);
 
 // Ascii art printing
 void printAscii(void);
