@@ -9,6 +9,8 @@
 // Useful helpers
 void initSample(List **board);
 void clearBuffer(void);
+void readLine(char *input, int size);
+bool hasTxtExtension(const char *fileName);
 List *findNode(List *board, char *targetNode);
 Item *findItem(List *node, char *targetItem);
 

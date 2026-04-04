@@ -115,3 +115,60 @@ Item: Object item n...
 
 ## Version 0.7b
 Some minor changes to CHANGELOG.md
+
+## Version 0.7c
+No functional changes made; functions were organised into separate source files.
+Source files created: `clearBuffer.c`, `menu.c`, `board.c`, `item.c`, and `file.c`.
+
+Created ascii.txt containing our ASCII art to be used by `printAscii()`.
+
+### `clearBuffer.c`
+1. Contains `clearBuffer()`
+
+### `menu.c`
+1. Contains `printMenu()` 
+2. Contains `printAscii()`
+
+### `board.c`
+1. Contains `displayBoard()`
+2. Contains `editBoardMenu()`
+3. Contains `findNode()`
+4. Contains `addNode()`
+5. Contains `editNode()`
+6. Contains `deleteNode()`
+7. Contains `initSample()`
+
+### `item.c`
+1. Contains `editListMenu()`
+2. Contains `findItem()`
+3. Contains `addItem()`
+4. Contains `editItem()`
+5. Contains `deleteItem()`
+
+### `file.c`
+1. Contains `loadFromFile()`
+2. Contains `saveToFile()`
+
+## Version 0.7d
+No structural changes made; implemented/improved input handling and created two helper functions.
+
+### `functions.h`
+1. Added `readLine()` and `hasTxtExtension()` function prototypes.
+
+### `utils.c`
+1. Added `readLine()` implementation - replaces `fgets` + `strcspn` combination with this functions ; improves readability.
+2. Added `hasTxtExtension()` implementation - a bool function that returns `false` if `strlen(fileName) < 4` or if the filename doesn't end in '.txt'. It works as a flag to ensure user can only save/load '.txt' files. 
+
+### Input Handling
+1. `menu.c` - changed the int input handling in `printMenu()` to validate `fscanf()` return value, preventing infinite loops on non-int input.
+2. `board.c` - changed int input handling in `editBoardMenu()` to validate `fscanf()` return value, preventing infinite loop on non-int input.
+3. `item.c` - changed int input handling in `editListMenu()` to validate `fscanf()` return value, preventing infinite loop on non-int input.
+4. Replaced repeated `fgets` + `strcspn` combination in string input sections with `readLine()` helper function.
+
+### Error Handling
+### `file.c`
+1. Added filename input handling to `loadFromFile()` to ensure filename is not empty.
+2. Added filename input handling to `saveToFile()` to ensure filename is not empty.
+3. Added `.txt` extension validation to `loadFromFile()` using `hasTxtExtension()`.
+4. Added `.txt` extension validation to `saveToFile()` using `hasTxtExtension()`.
+5. Improved program output for invalid inputs/success messages.
