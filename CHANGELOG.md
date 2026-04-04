@@ -172,3 +172,7 @@ No structural changes made; implemented/improved input handling and created two 
 3. Added `.txt` extension validation to `loadFromFile()` using `hasTxtExtension()`.
 4. Added `.txt` extension validation to `saveToFile()` using `hasTxtExtension()`.
 5. Improved program output for invalid inputs/success messages.
+
+## Version 0.7e
+### 'functions.h'
+1. Included `<stdbool.h>` header file for `hasTxtExtension()` function.
