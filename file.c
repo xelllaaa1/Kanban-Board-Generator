@@ -168,7 +168,7 @@ void saveToFile(List *board)
 		}
 	}
 	
-    printf("'%s' created sucessfully.\n\n", fileName);
+    printf("'%s' created successfully.\n\n", fileName);
 	fclose(file);
 	return;
 }
