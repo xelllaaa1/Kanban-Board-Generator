@@ -52,9 +52,6 @@ void editListMenu(List *node)
 
 			case 4:
 				break;
-
-			default:
-				printf("Invalid option: %d", choice);
 		}
 	}
 

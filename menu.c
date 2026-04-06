@@ -77,11 +77,6 @@ void printMenu(List **board)
 			case 6:
 				//quit
 				break;
-			
-			default:
-				//invalid command
-				puts("\nInvalid command.\n\n");
-				break;
 		}
 
 		printf("\n");

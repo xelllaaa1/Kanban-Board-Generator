@@ -176,3 +176,17 @@ No structural changes made; implemented/improved input handling and created two 
 ## Version 0.7e
 ### 'functions.h'
 1. Included `<stdbool.h>` header file for `hasTxtExtension()` function.
+
+## Version 0.7f#
+1. Slight modifications to switch statements.
+2. Added some brief comments.
+
+### `menu.c`
+1. Removed redundant default case in switch statement inside `printMenu()`.
+
+### `board.c`
+1. Removed redundant default case in switch statement inside of `editBoardMenu()`.
+2. Added comments to `addNode()` and `editNode()`.
+
+### `item.c`
+1. Removed redundant default case in switch statement inside of `editListMenu()`.

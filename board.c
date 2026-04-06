@@ -83,10 +83,6 @@ void editBoardMenu(List **board)
 			
 			case 4:
 				break;
-			
-			default:
-				puts("Invalid command\n");
-				break;
 		}
 	}
 }
@@ -117,6 +113,7 @@ void addNode(List **board)
     	return;
 	}
 
+	// assign new list with name, no items, and insert at beginning of linked list
 	strcpy(newNode->name, newNodeName);
 	newNode->items = NULL;
 	newNode->nextNode = *board;
@@ -184,6 +181,7 @@ void editNode(List *board)
 	char newName[MAX];
 	readLine(newName, sizeof(newName));
 
+	// assigns new name
 	strcpy(targetNode->name, newName);
 
 	printf("List \"%s\" edited successfully.\n", targetNode->name);
